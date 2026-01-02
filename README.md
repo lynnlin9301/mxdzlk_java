@@ -46,3 +46,132 @@ mxdzlk_java/
 ### 环境要求
 - JDK 17+
 - Maven 3.8+
+
+### 运行项目
+
+```bash
+# 克隆项目
+git clone <repository-url>
+cd mxdzlk_java
+
+# 切换到development分支（默认）
+git checkout development
+
+# 编译项目
+mvn clean install
+
+# 运行项目
+mvn spring-boot:run
+```
+
+### 访问地址
+
+- **应用地址**: http://localhost:8080/api
+- **API文档**: http://localhost:8080/api/swagger-ui.html
+- **H2控制台**: http://localhost:8080/api/h2-console
+  - JDBC URL: `jdbc:h2:mem:mxdzlk_db`
+  - 用户名: `sa`
+  - 密码: (空)
+
+## 分支策略
+
+本项目采用Git分支管理策略：
+
+- **main**: 生产分支，用于生产环境部署
+- **development**: 开发分支（默认），用于日常开发
+  - 新功能开发基于此分支
+  - 开发完成后合并到main分支
+  - 当前默认分支
+
+### 开发流程
+
+```bash
+# 1. 确保在development分支
+git checkout development
+
+# 2. 创建功能分支
+git checkout -b feature/your-feature-name
+
+# 3. 开发并提交
+git add .
+git commit -m "feat: 添加xxx功能"
+
+# 4. 合并到development
+git checkout development
+git merge feature/your-feature-name
+
+# 5. 发布时合并到main
+git checkout main
+git merge development
+```
+
+## 项目功能
+
+### 已实现功能
+
+- ✅ 用户管理CRUD
+- ✅ RESTful API设计
+- ✅ 参数校验
+- ✅ 全局异常处理
+- ✅ API文档（Swagger）
+- ✅ H2内存数据库
+- ✅ 数据库自动建表
+
+### 待扩展功能
+
+- ⬜ 用户认证与授权（Spring Security + JWT）
+- ⬜ 日志管理
+- ⬜ 数据库连接池优化
+- ⬜ 缓存支持
+- ⬜ 单元测试和集成测试
+- ⬜ Docker容器化
+
+## API示例
+
+### 创建用户
+
+```bash
+curl -X POST http://localhost:8080/api/users \
+  -H "Content-Type: application/json" \
+  -d '{
+    "username": "testuser",
+    "email": "test@example.com",
+    "fullName": "测试用户",
+    "phone": "13800138000"
+  }'
+```
+
+### 获取所有用户
+
+```bash
+curl http://localhost:8080/api/users
+```
+
+### 根据ID获取用户
+
+```bash
+curl http://localhost:8080/api/users/1
+```
+
+### 删除用户
+
+```bash
+curl -X DELETE http://localhost:8080/api/users/1
+```
+
+## 开发建议
+
+1. **代码规范**: 遵循阿里巴巴Java开发手册
+2. **注释**: 重要业务逻辑添加中文注释
+3. **提交规范**: 使用约定式提交规范
+   - `feat`: 新功能
+   - `fix`: 修复bug
+   - `docs`: 文档更新
+   - `style`: 代码格式调整
+   - `refactor`: 重构代码
+   - `test`: 测试相关
+   - `chore`: 构建/工具变动
+
+## 许可证
+
+Apache License 2.0
