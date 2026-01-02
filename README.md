@@ -1,17 +1,24 @@
 # 项目名称
 
-基于 Spring Boot 3.2.11 + Java 17 的后端服务项目
+基于 Spring Boot 3.2.11 + Java 21 的后端服务项目
 
 ## 技术栈
 
 ### 核心框架
-- **Java**: 17
+- **Java**: 21 (LTS)
 - **Spring Boot**: 3.2.11
 - **构建工具**: Maven
 
 ### 数据库
 - **H2** (开发环境): 轻量级内存数据库，适合小型项目和快速开发
 - **MySQL/PostgreSQL** (生产环境): 可根据需要选择
+
+### Java 21 特性
+- **虚拟线程**: 支持高并发处理（可配置启用）
+- **记录模式**: 简化数据处理代码
+- **字符串模板**: 更安全的字符串拼接
+- **模式匹配**: 更优雅的条件判断
+- **Generational ZGC**: 更低的GC延迟
 
 ### 其他技术
 - **Spring Data JPA**: 数据持久化
@@ -44,24 +51,42 @@ mxdzlk_java/
 ## 快速开始
 
 ### 环境要求
-- JDK 17+
+- JDK 21+
 - Maven 3.8+
 
 ### 运行项目
 
+#### 方法1：使用启动脚本（推荐）
+
 ```bash
-# 克隆项目
-git clone <repository-url>
-cd mxdzlk_java
+# 启动应用
+./start.sh
 
-# 切换到development分支（默认）
-git checkout development
+# 停止应用
+./stop.sh
+```
 
-# 编译项目
+**优势**：
+- ✅ 自动设置Java 21环境
+- ✅ 自动清理并编译
+- ✅ 带彩色输出提示
+- ✅ 更简洁快捷
+
+#### 方法2：手动运行
+
+```bash
+# 1. 设置Java 21环境变量
+export JAVA_HOME=/Library/Java/JavaVirtualMachines/microsoft-21.jdk/Contents/Home
+export PATH=$JAVA_HOME/bin:$PATH
+
+# 2. 编译项目
 mvn clean install
 
-# 运行项目
+# 3. 运行项目
 mvn spring-boot:run
+
+# 停止应用
+pkill -f "MxdzlkApplication"
 ```
 
 ### 访问地址
@@ -125,6 +150,27 @@ git merge development
 - ⬜ 缓存支持
 - ⬜ 单元测试和集成测试
 - ⬜ Docker容器化
+- ⬜ 启用虚拟线程（Java 21特性，提升并发性能）
+
+## Java 21 高级特性
+
+### 启用虚拟线程（推荐用于生产环境）
+
+在 `application.yml` 中添加：
+
+```yaml
+spring:
+  threads:
+    virtual:
+      enabled: true
+```
+
+**优势**：
+- 支持百万级并发请求
+- 更低的内存占用
+- 更高的吞吐量
+
+**注意**：虚拟线程在Spring Boot 3.2+中完全支持，适合高并发API场景。
 
 ## API示例
 
