@@ -1,0 +1,58 @@
+spring:
+  application:
+    name: mxdzlk-java
+  
+  profiles:
+    active: dev
+  
+  # 数据源配置
+  datasource:
+    url: jdbc:h2:mem:mxdzlk_db
+    driver-class-name: org.h2.Driver
+    username: sa
+    password:
+  
+  # H2 数据库配置
+  h2:
+    console:
+      enabled: true
+      path: /h2-console
+  
+  # JPA 配置
+  jpa:
+    hibernate:
+      ddl-auto: update
+    show-sql: true
+    properties:
+      hibernate:
+        format_sql: true
+        dialect: org.hibernate.dialect.H2Dialect
+  
+  # 开发工具配置
+  devtools:
+    restart:
+      enabled: true
+
+# 服务器配置
+server:
+  port: 8080
+  servlet:
+    context-path: /api
+
+# 日志配置
+logging:
+  level:
+    com.mxdzlk: DEBUG
+    org.hibernate.SQL: DEBUG
+    org.hibernate.type.descriptor.sql.BasicBinder: TRACE
+  pattern:
+    console: "%d{yyyy-MM-dd HH:mm:ss} - %msg%n"
+
+# API文档配置
+springdoc:
+  api-docs:
+    path: /api-docs
+  swagger-ui:
+    path: /swagger-ui.html
+    enabled: true
+  show-actuator: false
